@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 5 and repeated eigenvalues are included.",
+      "clause": "inputs",
+      "conclusion": "Exactly the domain of the dimension-three specialization of the exponential lower bound.",
+      "definitions": "Fin 3 gives exactly three row and column indices. IsHermitian is conjugate-transpose invariance.",
+      "dependencies": "The frozen target imports Mathlib.Analysis.Normed.Algebra.MatrixExponential.",
+      "hypotheses": "Both H and K are Hermitian, with no positivity or spectral separation assumption on H or K.",
+      "nonvacuity": "H = K = 0 supplies an admissible pair for every n ≥ 5.",
+      "quantifiers": "Every natural n at least 5 and every pair of 3 by 3 matrices over ℂ.",
+      "scope_and_credit": "Daniel Hägele proposed the refinement (Open Quantum Problems Problem 40, communicated by R. F. Werner). His arXiv:2611.00129v1 proves the three-letter dimension-three cases n = 3,4 and leaves n ≥ 5 untreated in §7(ii). The all-degree formal proof is due to TrureTuring at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a count is zero the sole word is the repetition of the other letter. The empty word evaluates to the identity.",
+      "clause": "ordered-words",
+      "conclusion": "Induction gives each word with the prescribed counts exactly once. The two branches are disjoint and preserve order of multiplication.",
+      "definitions": "The recursion partitions by the first letter, with [[]] at counts (0,0). true denotes the first letter. evalWord multiplies the selected matrix on the left of the product for the tail.",
+      "dependencies": "The same recursion appears in RefinedBMVWords.lean at 6a75e45ffa17e072af804ba14016546336421869, as credited in the frozen file.",
+      "hypotheses": "A and B in the recursion specialize to exp H and exp K in the target.",
+      "nonvacuity": "For every pair of counts a word exists, for example all first letters followed by all second letters.",
+      "quantifiers": "All ordered words with n first letters and exactly three second letters.",
+      "scope_and_credit": "Daniel Hägele proposed the refinement (Open Quantum Problems Problem 40, communicated by R. F. Werner). His arXiv:2611.00129v1 proves the three-letter dimension-three cases n = 3,4 and leaves n ≥ 5 untreated in §7(ii). The all-degree formal proof is due to TrureTuring at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 the denominator is 56, as in the separately registered fixed-count case.",
+      "clause": "ordinary-trace-mean",
+      "conclusion": "Reversal permutes the enumerated words and conjugates their traces, so the mean is real. Taking its real part therefore represents the source mean.",
+      "definitions": "Matrix.trace is the sum of diagonal entries. Pascal recursion for list length gives binomial(n+3,3). The denominator in meanTrace is that list length.",
+      "dependencies": "The target uses the Mathlib trace, matrix product and complex real-part operations.",
+      "hypotheses": "Exponentials of the Hermitian inputs are Hermitian.",
+      "nonvacuity": "The list length is positive for every n and never gives division by zero.",
+      "quantifiers": "The sum covers the entire ordered word list for every n ≥ 5.",
+      "scope_and_credit": "Daniel Hägele proposed the refinement (Open Quantum Problems Problem 40, communicated by R. F. Werner). His arXiv:2611.00129v1 proves the three-letter dimension-three cases n = 3,4 and leaves n ≥ 5 untreated in §7(ii). The all-degree formal proof is due to TrureTuring at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Relabeling both letters and swapping H,K gives the equivalent (3,n) assertion by Lemma 1. The first case is n = 5.",
+      "clause": "exponential-lower-bound",
+      "conclusion": "The real-part trace of exp(nH+3K) is bounded above by the real word trace mean, exactly the left inequality of Eq. (1) with (n,m) = (n,3).",
+      "definitions": "Real scalar multiplication on complex matrices and matrix exponential give exp(nH+3K). The Hermitian sum has Hermitian exponential and real trace.",
+      "dependencies": "RefinedBMV.DividedDifference.three_spectrum_exponential at the fixed upstream commit takes every positive n and at most three eigenvalues of H. Fin 3 supplies the spectral bound.",
+      "hypotheses": "The only matrix hypotheses are Hermitian symmetry of H and K.",
+      "nonvacuity": "The zero pair gives equality. The universal statement includes noncommuting pairs as well.",
+      "quantifiers": "Every n ≥ 5 and all complex Hermitian H and K of exact size three.",
+      "scope_and_credit": "Daniel Hägele proposed the refinement (Open Quantum Problems Problem 40, communicated by R. F. Werner). His arXiv:2611.00129v1 proves the three-letter dimension-three cases n = 3,4 and leaves n ≥ 5 untreated in §7(ii). The all-degree formal proof is due to TrureTuring at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "061465d1411df1924c7c0e571cbef361c947025133bbe83d83192fdadac1ef3c",
+  "repository": "lean4human/L4H-20261208-055218-C99B-HageleRefinedBMVThreeLettersDimensionThree",
+  "reviewer_operation": "site-review-ZsYJProg8aV8NlbbGUb1X6YXDEIFz4s66vKKm7n89Ps",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the fixed arXiv:2611.00129v1 PDF and HTML, the original publication request and both language versions, the frozen manuscript and the actual Target.lean at the review endpoint coordinates. Eq. (1) fixes the direction and normalization. Section 7(ii) explicitly leaves n ≥ 5 untreated in the three-dimensional three-letter setting. Proposition 2 and Lemmas 5–6 derive the product lower bound from the scalar condition, and Lemma 2 yields the exponential lower bound. Lemma 1 gives the equivalent exchanged counts. Word reversal conjugates the trace and preserves the complete list. The published (5,3)/(3,5) problem is exactly the endpoint. Section 7(iii) also identifies the (4,4) case and higher-dimensional (3,3) and (4,3), which have different domains or counts. The current production public and administrative catalog scans found no separate same-scope entry. The original article provides the source and historical open status, and the complete all-degree formal result is credited to the fixed TrureTuring declaration.",
+  "source_digest": "36bbeb9aed6c823b94ccf6d76b417071d326fe9c7fdc479c934953f7acef6fe9",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "即使限定为三阶矩阵，字长仍可任意增长。本题要求在第二个矩阵恰占三个位置的所有字长上成立，包括乘积迹展开中沿三个不同特征值指标构成的三角形得到的项。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifier contains n = 5, has no upper bound, and includes repeated eigenvalues. Lemma 1 gives the equivalent swapped counts (3,n).",
+        "correspondence": {
+          "conclusion": "Tr exp(nH+3K) is at most the average of Tr w(exp H,exp K). Both sides are real by adjoint and word reversal.",
+          "correspondence": "Eq. (1) gives the left-hand expression and trace normalization. §7(ii) fixes m = 3, d = 3 and leaves n ≥ 5 untreated. Lemma 1 accounts for the swapped statement.",
+          "definitions": "List recursion enumerates each ordered word once, the recursive product multiplies in word order, and ordinary traces are averaged by the number of words.",
+          "hypotheses": "Complex Hermitian matrices of size three with n ≥ 5. The three occurrences of the second letter are fixed.",
+          "reviewer": "site-review-ZsYJProg8aV8NlbbGUb1X6YXDEIFz4s66vKKm7n89Ps",
+          "scope": "The registered target is the exponential inequality L. §7(ii) presents P_n ≥ 0 as a sufficient condition for E and hence L. §7(iii) lists separate fixed-count and higher-dimensional cases.",
+          "source_statement": "arXiv:2611.00129v1, §1, p. 2, Eq. (1), lower inequality (L), and §7(ii), p. 8, the untreated n ≥ 5 range for d = 3 and m = 3."
+        },
+        "dependencies": "The target uses the pinned Mathlib matrix exponential. The full formal proof uses TrureTuring RefinedBMV.DividedDifference.three_spectrum_exponential at 6a75e45ffa17e072af804ba14016546336421869.",
+        "domains": "Natural n ≥ 5, two complex Hermitian matrices of size exactly three, and all ordered words with counts (n,3).",
+        "evidence": {
+          "audit_sha256": "2e93d3824e2cbd19ff1e9859c4d113a9c780fbf7cbc3aec33a42b5b91ae0f347",
+          "owner_pull_request": 1,
+          "proposal_sha256": "061465d1411df1924c7c0e571cbef361c947025133bbe83d83192fdadac1ef3c"
+        },
+        "nonvacuity": "For each n ≥ 5 there are admissible matrix pairs and exactly binomial(n+3,3) words.",
+        "preparer": "site-publication-450c278442f708987f161c5857ea2396c0bb1c9e",
+        "reviewer": "site-review-ZsYJProg8aV8NlbbGUb1X6YXDEIFz4s66vKKm7n89Ps",
+        "source_sha256": "36bbeb9aed6c823b94ccf6d76b417071d326fe9c7fdc479c934953f7acef6fe9",
+        "target_digest": "81948a869cc276bcfd94865ffdb20a21cbdcd4fceb855f02d28b2823b1b6b10b"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "450c278442f708987f161c5857ea2396c0bb1c9e",
         "sha256": "36bbeb9aed6c823b94ccf6d76b417071d326fe9c7fdc479c934953f7acef6fe9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "81948a869cc276bcfd94865ffdb20a21cbdcd4fceb855f02d28b2823b1b6b10b"
     }
   }

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 5$ be any integer, and let $H,K$ be complex Hermitian $3\\times 3$ matrices.",
+      "id": "inputs",
+      "lean_fragment": "abbrev HageleThreeLetter.Mat := Matrix (Fin 3) (Fin 3) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the set $\\mathcal W_{n,3}$ of words with exactly $n$ copies of the first letter and three copies of the second. For each such word, let $w(e^H,e^K)$ be the matrix product obtained by substituting $e^H$ and $e^K$ for the two letters, respectively, in the order in which they occur.",
+      "id": "ordered-words",
+      "lean_fragment": "/-- Enumerate the ordered words with the given first and second letter counts. -/\ndef HageleThreeLetter.words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (words 0 b).map (false :: ·)\n  | a + 1, 0 => (words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (words a (b + 1)).map (true :: ·) ++ (words (a + 1) b).map (false :: ·)\n\n/-- Evaluate a word by multiplying in order, with true denoting the first matrix. -/\ndef HageleThreeLetter.evalWord (A B : HageleThreeLetter.Mat) :\n    List Bool → HageleThreeLetter.Mat\n  | [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{\\binom{n+3}{3}}\\sum_{w\\in\\mathcal W_{n,3}}\\operatorname{Tr}\\!\\left(w(e^H,e^K)\\right).",
+      "id": "ordinary-trace-mean",
+      "lean_fragment": "/-- The ordinary trace averaged over the words of the two specified counts. -/\nnoncomputable def HageleThreeLetter.meanTrace (n m : ℕ) (A B : HageleThreeLetter.Mat) : ℂ :=\n  let wordsOfCounts := words n m\n  (wordsOfCounts.map (fun w ↦ Matrix.trace (evalWord A B w))).sum / wordsOfCounts.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\!\\left(e^{nH+3K}\\right)\\le \\frac{1}{\\binom{n+3}{3}}\\sum_{w\\in\\mathcal W_{n,3}}\\operatorname{Tr}\\!\\left(w(e^H,e^K)\\right).",
+      "id": "exponential-lower-bound",
+      "lean_fragment": "/-- Hägele's exponential lower bound in dimension three with counts (n,3), for all n ≥ 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (H K : HageleThreeLetter.Mat), 5 ≤ n → H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((n : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (HageleThreeLetter.meanTrace n 3 (NormedSpace.exp H) (NormedSpace.exp K)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-450c278442f708987f161c5857ea2396c0bb1c9e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the exponential lower bound for all n ≥ 5 in dimension three with exactly three copies of the second letter.",
+      "credit": "Daniel Hägele proposed the refinement (Open Quantum Problems Problem 40, communicated by R. F. Werner). His arXiv:2611.00129v1 proves the three-letter dimension-three cases n = 3,4 and leaves n ≥ 5 untreated in §7(ii). The all-degree formal proof is due to TrureTuring at 6a75e45ffa17e072af804ba14016546336421869.",
+      "motivation": "The letter count is unbounded even for three-dimensional inputs. This case tests the exponential lower bound for every length when exactly three positions carry the second matrix, including the contributions from products following a triangle of three distinct eigenvalue indices.",
+      "statement": "Let $n\\ge 5$ be any integer, and let $H,K$ be complex Hermitian $3\\times 3$ matrices. Form the set $\\mathcal W_{n,3}$ of words with exactly $n$ copies of the first letter and three copies of the second. For each such word, let $w(e^H,e^K)$ be the matrix product obtained by substituting $e^H$ and $e^K$ for the two letters, respectively, in the order in which they occur. Does the following lower bound hold for every such $n,H,K$?\n\n$$\n\\operatorname{Tr}\\!\\left(e^{nH+3K}\\right)\\le \\frac{1}{\\binom{n+3}{3}}\\sum_{w\\in\\mathcal W_{n,3}}\\operatorname{Tr}\\!\\left(w(e^H,e^K)\\right).\n$$",
+      "title": "The refined Bessis–Moussa–Villani lower bound in dimension three for three and at least five factors"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定三阶矩阵、第二类字母恰有三个且第一类字母数 n ≥ 5 的所有指数下界。",
+      "credit": "精化猜想由 Daniel Hägele 提出，见 Open Quantum Problems 第 40 题（R. F. Werner 转达）。arXiv:2611.00129v1 在三阶矩阵、第二类字母三个时证明 n = 3,4，第 7 节 (ii) 留下 n ≥ 5 的范围。完整次数的形式化解答归功于 TrureTuring 固定提交 6a75e45ffa17e072af804ba14016546336421869。",
+      "motivation": "即使限定为三阶矩阵，字长仍可任意增长。本题要求在第二个矩阵恰占三个位置的所有字长上成立，包括乘积迹展开中沿三个不同特征值指标构成的三角形得到的项。",
+      "statement": "任取整数 $n\\ge 5$ 及复厄米矩阵 $H,K\\in\\mathbb C^{3\\times 3}$。令 $\\mathcal W_{n,3}$ 为恰含 $n$ 个第一类字母和三个第二类字母的全体有序字。对其中每个字，将两类字母依次对应于 $e^H$ 与 $e^K$，再按字中出现的顺序相乘，得到矩阵 $w(e^H,e^K)$。下列下界是否对所有这样的 $n,H,K$ 成立？\n\n$$\n\\operatorname{Tr}\\!\\left(e^{nH+3K}\\right)\\le \\frac{1}{\\binom{n+3}{3}}\\sum_{w\\in\\mathcal W_{n,3}}\\operatorname{Tr}\\!\\left(w(e^H,e^K)\\right).\n$$",
+      "title": "三阶矩阵的精化 Bessis–Moussa–Villani 下界（三个与至少五个因子）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-055218-C99B-HageleRefinedBMVThreeLettersDimensionThree",
+  "review_scope": {
+    "boundary_cases": "The quantifier contains n = 5, has no upper bound, and includes repeated eigenvalues. Lemma 1 gives the equivalent swapped counts (3,n).",
+    "correspondence": {
+      "conclusion": "Tr exp(nH+3K) is at most the average of Tr w(exp H,exp K). Both sides are real by adjoint and word reversal.",
+      "correspondence": "Eq. (1) gives the left-hand expression and trace normalization. §7(ii) fixes m = 3, d = 3 and leaves n ≥ 5 untreated. Lemma 1 accounts for the swapped statement.",
+      "definitions": "List recursion enumerates each ordered word once, the recursive product multiplies in word order, and ordinary traces are averaged by the number of words.",
+      "hypotheses": "Complex Hermitian matrices of size three with n ≥ 5. The three occurrences of the second letter are fixed.",
+      "reviewer": "site-review-ZsYJProg8aV8NlbbGUb1X6YXDEIFz4s66vKKm7n89Ps",
+      "scope": "The registered target is the exponential inequality L. §7(ii) presents P_n ≥ 0 as a sufficient condition for E and hence L. §7(iii) lists separate fixed-count and higher-dimensional cases.",
+      "source_statement": "arXiv:2611.00129v1, §1, p. 2, Eq. (1), lower inequality (L), and §7(ii), p. 8, the untreated n ≥ 5 range for d = 3 and m = 3."
+    },
+    "dependencies": "The target uses the pinned Mathlib matrix exponential. The full formal proof uses TrureTuring RefinedBMV.DividedDifference.three_spectrum_exponential at 6a75e45ffa17e072af804ba14016546336421869.",
+    "domains": "Natural n ≥ 5, two complex Hermitian matrices of size exactly three, and all ordered words with counts (n,3).",
+    "nonvacuity": "For each n ≥ 5 there are admissible matrix pairs and exactly binomial(n+3,3) words.",
+    "preparer": "site-publication-450c278442f708987f161c5857ea2396c0bb1c9e",
+    "reviewer": "site-review-ZsYJProg8aV8NlbbGUb1X6YXDEIFz4s66vKKm7n89Ps",
+    "source_sha256": "36bbeb9aed6c823b94ccf6d76b417071d326fe9c7fdc479c934953f7acef6fe9",
+    "target_digest": "81948a869cc276bcfd94865ffdb20a21cbdcd4fceb855f02d28b2823b1b6b10b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, §1, p. 2, lower inequality (Lₙ,ₘ) of Equation (1), and §7(ii), p. 8, for d = 3 and every n ≥ 5 with m = 3. Lemma 1 (p. 3) gives the equivalent counts (3,n) by swapping H and K. Proposition 2 and Lemmas 5–6 (pp. 5–6), together with Lemma 2 (p. 3), give the sufficient-condition chain.",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele proposed the refinement recorded as Open Quantum Problems Problem 40 (communicated by R. F. Werner). With three second letters and n ≥ 3 in dimension three, v1 proves the cases n = 3,4. The separately published symmetric fixed case n = 5 has its own Lean4Human proof receipt at L4H-20261208-003924-C963-RefinedBMV53DimensionThree. The trureturing team proves the entire range at revision 6a75e45ffa17e072af804ba14016546336421869 in RefinedBMV.DividedDifference.three_spectrum_exponential. The theorem applies because a Hermitian matrix of size three has at most three distinct eigenvalues.",
+    "revision": "450c278442f708987f161c5857ea2396c0bb1c9e",
+    "sha256": "36bbeb9aed6c823b94ccf6d76b417071d326fe9c7fdc479c934953f7acef6fe9"
+  },
+  "source_digest": "36bbeb9aed6c823b94ccf6d76b417071d326fe9c7fdc479c934953f7acef6fe9",
+  "sources": {
+    "README.md": {
+      "sha256": "36bbeb9aed6c823b94ccf6d76b417071d326fe9c7fdc479c934953f7acef6fe9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Algebra.MatrixExponential\n\n/- Word enumeration and evaluation adapted from trureturing (Apache-2.0),\n   D5/S3/Quantum/Analysis/RefinedBMVWords.lean at\n   6a75e45ffa17e072af804ba14016546336421869. -/\n\nabbrev HageleThreeLetter.Mat := Matrix (Fin 3) (Fin 3) ℂ\n\n/-- Enumerate the ordered words with the given first and second letter counts. -/\ndef HageleThreeLetter.words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (words 0 b).map (false :: ·)\n  | a + 1, 0 => (words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (words a (b + 1)).map (true :: ·) ++ (words (a + 1) b).map (false :: ·)\n\n/-- Evaluate a word by multiplying in order, with true denoting the first matrix. -/\ndef HageleThreeLetter.evalWord (A B : HageleThreeLetter.Mat) :\n    List Bool → HageleThreeLetter.Mat\n  | [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w\n\n/-- The ordinary trace averaged over the words of the two specified counts. -/\nnoncomputable def HageleThreeLetter.meanTrace (n m : ℕ) (A B : HageleThreeLetter.Mat) : ℂ :=\n  let wordsOfCounts := words n m\n  (wordsOfCounts.map (fun w ↦ Matrix.trace (evalWord A B w))).sum / wordsOfCounts.length\n\n/-- Hägele's exponential lower bound in dimension three with counts (n,3), for all n ≥ 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (H K : HageleThreeLetter.Mat), 5 ≤ n → H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((n : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (HageleThreeLetter.meanTrace n 3 (NormedSpace.exp H) (NormedSpace.exp K)).re\n",
+    "state": "preparing",
+    "target_digest": "81948a869cc276bcfd94865ffdb20a21cbdcd4fceb855f02d28b2823b1b6b10b"
+  },
+  "target_id": "proposition"
+}
