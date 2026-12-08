@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-055218-C99B-HageleRefinedBMVThreeLettersDimensionThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 5$ be any integer, and let $H,K$ be complex Hermitian $3\\times 3$ matrices. Form the set $\\mathcal W_{n,3}$ of words with exactly $n$ copies of the first letter and three copies of the second. For each such word, let $w(e^H,e^K)$ be the matrix product obtained by substituting $e^H$ and $e^K$ for the two letters, respectively, in the order in which they occur. Does the following lower bound hold for every such $n,H,K$?\n\n$$\n\\operatorname{Tr}\\!\\left(e^{nH+3K}\\right)\\le \\frac{1}{\\binom{n+3}{3}}\\sum_{w\\in\\mathcal W_{n,3}}\\operatorname{Tr}\\!\\left(w(e^H,e^K)\\right).\n$$",
+          "title": "The refined Bessis–Moussa–Villani lower bound in dimension three for three and at least five factors",
+          "value": "The letter count is unbounded even for three-dimensional inputs. This case tests the exponential lower bound for every length when exactly three positions carry the second matrix, including the contributions from products following a triangle of three distinct eigenvalue indices."
+        },
+        "zh": {
+          "statement": "任取整数 $n\\ge 5$ 及复厄米矩阵 $H,K\\in\\mathbb C^{3\\times 3}$。令 $\\mathcal W_{n,3}$ 为恰含 $n$ 个第一类字母和三个第二类字母的全体有序字。对其中每个字，将两类字母依次对应于 $e^H$ 与 $e^K$，再按字中出现的顺序相乘，得到矩阵 $w(e^H,e^K)$。下列下界是否对所有这样的 $n,H,K$ 成立？\n\n$$\n\\operatorname{Tr}\\!\\left(e^{nH+3K}\\right)\\le \\frac{1}{\\binom{n+3}{3}}\\sum_{w\\in\\mathcal W_{n,3}}\\operatorname{Tr}\\!\\left(w(e^H,e^K)\\right).\n$$",
+          "title": "三阶矩阵的精化 Bessis–Moussa–Villani 下界（三个与至少五个因子）",
+          "value": "即使限定为三阶矩阵，字长仍可任意增长。本题要求在第二个矩阵恰占三个位置的所有字长上成立，包括乘积迹展开中沿三个不同特征值指标构成的三角形得到的项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, §1, p. 2, lower inequality (Lₙ,ₘ) of Equation (1), and §7(ii), p. 8, for d = 3 and every n ≥ 5 with m = 3. Lemma 1 (p. 3) gives the equivalent counts (3,n) by swapping H and K. Proposition 2 and Lemmas 5–6 (pp. 5–6), together with Lemma 2 (p. 3), give the sufficient-condition chain.",
+        "path": "README.md",
+        "prior_credit": "Daniel Hägele proposed the refinement recorded as Open Quantum Problems Problem 40 (communicated by R. F. Werner). With three second letters and n ≥ 3 in dimension three, v1 proves the cases n = 3,4. The separately published symmetric fixed case n = 5 has its own Lean4Human proof receipt at L4H-20261208-003924-C963-RefinedBMV53DimensionThree. The trureturing team proves the entire range at revision 6a75e45ffa17e072af804ba14016546336421869 in RefinedBMV.DividedDifference.three_spectrum_exponential. The theorem applies because a Hermitian matrix of size three has at most three distinct eigenvalues.",
+        "revision": "450c278442f708987f161c5857ea2396c0bb1c9e",
+        "sha256": "36bbeb9aed6c823b94ccf6d76b417071d326fe9c7fdc479c934953f7acef6fe9"
+      },
+      "state": "preparing",
+      "target_digest": "81948a869cc276bcfd94865ffdb20a21cbdcd4fceb855f02d28b2823b1b6b10b"
+    }
+  }
 }
